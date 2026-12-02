@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from '@/components/ui/field'
+import { Field, FieldContent, FieldDescription, FieldTitle } from '@/components/ui/field'
 import { Switch } from '@/components/ui/switch'
 
 const defaults = {
@@ -57,7 +57,11 @@ export function NotificationsForm() {
       <CardContent>
         <div className="flex flex-col divide-y">
           {items.map((item) => (
-            <Field key={item.key} orientation="horizontal" className="items-center justify-between py-4 first:pt-0 last:pb-0">
+            <Field
+              key={item.key}
+              orientation="horizontal"
+              className="items-center justify-between py-4 first:pt-0 last:pb-0"
+            >
               <FieldContent>
                 <FieldTitle>{item.title}</FieldTitle>
                 <FieldDescription>{item.description}</FieldDescription>
@@ -72,7 +76,9 @@ export function NotificationsForm() {
           ))}
         </div>
         <div className="mt-4 flex justify-end">
-          <Button onClick={() => toast.success('Preferences saved (mocked)')}>Save preferences</Button>
+          <Button onClick={() => toast.success('Preferences saved (mocked)')}>
+            Save preferences
+          </Button>
         </div>
       </CardContent>
     </Card>
