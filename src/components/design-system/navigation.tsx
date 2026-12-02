@@ -3,16 +3,12 @@
 import * as React from 'react'
 import {
   BookOpen,
-  ChevronDown,
-  CircleHelp,
   Cloud,
   CreditCard,
   FileText,
   LayoutDashboard,
   LifeBuoy,
-  LogOut,
   Plus,
-  Settings,
   ShieldCheck,
   Sparkles,
   Users,
@@ -35,26 +31,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb'
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible'
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -73,6 +50,7 @@ import {
   PaginationPrevious,
 } from '@/components/ui/pagination'
 import { Separator } from '@/components/ui/separator'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 import { ComponentSection, DemoRow, Example, ExampleGrid } from './section'
 
@@ -288,101 +266,86 @@ export function Navigation() {
         </Example>
       </ComponentSection>
 
-      <ExampleGrid>
-        <ComponentSection
-          title="Dropdown menu"
-          description="Grouped commands, checkbox items, radio choices, and a submenu."
-        >
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              Open menu
-              <ChevronDown data-icon="inline-end" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuLabel>My workspace</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                <LayoutDashboard className="size-4" />
-                Overview
-                <DropdownMenuShortcut>⌘1</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings className="size-4" />
-                Settings
-                <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuCheckboxItem defaultChecked>
-                Show archived
-              </DropdownMenuCheckboxItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuLabel>Density</DropdownMenuLabel>
-              <DropdownMenuRadioGroup defaultValue="comfortable">
-                <DropdownMenuRadioItem value="compact">Compact</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="comfortable">Comfortable</DropdownMenuRadioItem>
-              </DropdownMenuRadioGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  <CircleHelp className="size-4" />
-                  Help
-                </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuItem>Documentation</DropdownMenuItem>
-                  <DropdownMenuItem>Contact support</DropdownMenuItem>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive">
-                <LogOut className="size-4" />
-                Sign out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </ComponentSection>
-
-        <ComponentSection
-          title="Collapsible"
-          description="A single disclosure region for progressive detail inside a card or settings row."
-        >
-          <Collapsible open={open} onOpenChange={setOpen}>
-            <div className="rounded-lg border bg-card">
-              <div className="flex items-center justify-between gap-3 p-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex size-8 items-center justify-center rounded-md border bg-muted/50">
-                    <Sparkles className="size-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium">Advanced options</p>
-                    <p className="text-xs text-muted-foreground">
-                      {open ? 'Visible' : 'Hidden by default'}
-                    </p>
-                  </div>
-                </div>
-                <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
-                  {open ? 'Hide' : 'Show'}
-                </CollapsibleTrigger>
+      <ComponentSection
+        title="Tabs"
+        description="Peer views that swap in place. Labels stay short; each panel owns its own content and state."
+      >
+        <Example>
+          <Tabs defaultValue="overview" className="max-w-xl">
+            <TabsList>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="activity">Activity</TabsTrigger>
+              <TabsTrigger value="settings">Settings</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview">
+              <div className="rounded-lg border bg-card p-4">
+                <p className="text-sm font-medium">Workspace overview</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Metrics, members, and recent changes for this workspace.
+                </p>
               </div>
-              <CollapsibleContent>
-                <Separator />
-                <div className="space-y-3 p-3">
-                  <DemoRow className="justify-between">
-                    <span className="text-sm text-muted-foreground">Include drafts</span>
-                    <Badge variant="outline">Optional</Badge>
-                  </DemoRow>
-                  <DemoRow className="justify-between">
-                    <span className="text-sm text-muted-foreground">Notify members</span>
-                    <Button variant="outline" size="xs">
-                      <Plus data-icon="inline-start" />
-                      Add
-                    </Button>
-                  </DemoRow>
+            </TabsContent>
+            <TabsContent value="activity">
+              <div className="rounded-lg border bg-card p-4">
+                <p className="text-sm font-medium">Recent activity</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  A chronological feed of changes made by your team.
+                </p>
+              </div>
+            </TabsContent>
+            <TabsContent value="settings">
+              <div className="rounded-lg border bg-card p-4">
+                <p className="text-sm font-medium">Workspace settings</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Name, region, and defaults shared by every member.
+                </p>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </Example>
+      </ComponentSection>
+
+      <ComponentSection
+        title="Collapsible"
+        description="A single disclosure region for progressive detail inside a card or settings row."
+      >
+        <Collapsible open={open} onOpenChange={setOpen}>
+          <div className="rounded-lg border bg-card">
+            <div className="flex items-center justify-between gap-3 p-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex size-8 items-center justify-center rounded-md border bg-muted/50">
+                  <Sparkles className="size-4" />
+                </span>
+                <div>
+                  <p className="text-sm font-medium">Advanced options</p>
+                  <p className="text-xs text-muted-foreground">
+                    {open ? 'Visible' : 'Hidden by default'}
+                  </p>
                 </div>
-              </CollapsibleContent>
+              </div>
+              <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+                {open ? 'Hide' : 'Show'}
+              </CollapsibleTrigger>
             </div>
-          </Collapsible>
-        </ComponentSection>
-      </ExampleGrid>
+            <CollapsibleContent>
+              <Separator />
+              <div className="space-y-3 p-3">
+                <DemoRow className="justify-between">
+                  <span className="text-sm text-muted-foreground">Include drafts</span>
+                  <Badge variant="outline">Optional</Badge>
+                </DemoRow>
+                <DemoRow className="justify-between">
+                  <span className="text-sm text-muted-foreground">Notify members</span>
+                  <Button variant="outline" size="xs">
+                    <Plus data-icon="inline-start" />
+                    Add
+                  </Button>
+                </DemoRow>
+              </div>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
+      </ComponentSection>
     </>
   )
 }

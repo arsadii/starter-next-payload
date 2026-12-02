@@ -5,10 +5,14 @@ import {
   ArrowRight,
   Calendar,
   Check,
+  ChevronDown,
+  CircleHelp,
   Command as CommandIcon,
   CreditCard,
   FileText,
   GitBranch,
+  LayoutDashboard,
+  LogOut,
   Mail,
   Search,
   Settings,
@@ -54,6 +58,21 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import {
   Drawer,
   DrawerClose,
   DrawerContent,
@@ -63,18 +82,10 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer'
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from '@/components/ui/hover-card'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Separator } from '@/components/ui/separator'
 import {
   Sheet,
@@ -86,11 +97,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 import { ComponentSection, DemoRow, Example, ExampleGrid } from './section'
 
@@ -314,9 +321,7 @@ export function Overlays() {
                   </Avatar>
                   <div className="space-y-1">
                     <p className="text-sm font-medium">Ada Lovelace</p>
-                    <p className="text-xs text-muted-foreground">
-                      Design lead · London
-                    </p>
+                    <p className="text-xs text-muted-foreground">Design lead · London</p>
                     <p className="text-xs text-muted-foreground">
                       Building the design system and the docs around it.
                     </p>
@@ -326,7 +331,9 @@ export function Overlays() {
             </HoverCard>
 
             <Tooltip>
-              <TooltipTrigger render={<Button variant="outline" size="icon" aria-label="Billing" />}>
+              <TooltipTrigger
+                render={<Button variant="outline" size="icon" aria-label="Billing" />}
+              >
                 <CreditCard />
               </TooltipTrigger>
               <TooltipContent>Billing and invoices</TooltipContent>
@@ -334,6 +341,91 @@ export function Overlays() {
           </div>
         </ComponentSection>
       </ExampleGrid>
+
+      <ComponentSection
+        title="Dropdown menu"
+        description="Grouped commands, checkbox items, radio choices, and a submenu."
+      >
+        <Example>
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
+              Open menu
+              <ChevronDown data-icon="inline-end" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuLabel>My workspace</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <LayoutDashboard className="size-4" />
+                Overview
+                <DropdownMenuShortcut>⌘1</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Settings className="size-4" />
+                Settings
+                <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuCheckboxItem defaultChecked>Show archived</DropdownMenuCheckboxItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>Density</DropdownMenuLabel>
+              <DropdownMenuRadioGroup defaultValue="comfortable">
+                <DropdownMenuRadioItem value="compact">Compact</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="comfortable">Comfortable</DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                  <CircleHelp className="size-4" />
+                  Help
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuItem>Documentation</DropdownMenuItem>
+                  <DropdownMenuItem>Contact support</DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem variant="destructive">
+                <LogOut className="size-4" />
+                Sign out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Example>
+      </ComponentSection>
+
+      <ComponentSection
+        title="Tooltip"
+        description="Text that labels or explains a control on hover and keyboard focus. Never put essential information or interactive content inside one."
+      >
+        <Example>
+          <DemoRow>
+            <Tooltip>
+              <TooltipTrigger render={<Button variant="outline" />}>
+                <Settings data-icon="inline-start" />
+                Hover or focus me
+              </TooltipTrigger>
+              <TooltipContent>Open workspace settings</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger
+                render={<Button variant="ghost" size="icon" aria-label="Copy invite link" />}
+              >
+                <Check />
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Copy invite link</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger
+                render={<Button variant="outline" size="icon" aria-label="Deploy" disabled />}
+              >
+                <GitBranch />
+              </TooltipTrigger>
+              <TooltipContent>Connect a repository first</TooltipContent>
+            </Tooltip>
+          </DemoRow>
+        </Example>
+      </ComponentSection>
 
       <ComponentSection
         title="Command palette"
