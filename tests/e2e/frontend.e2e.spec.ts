@@ -1,20 +1,24 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 test.describe('Frontend', () => {
-  let page: Page
+  test('homepage renders the marketing shell', async ({ page }) => {
+    await page.goto('/')
 
-  test.beforeAll(async ({ browser }, testInfo) => {
-    const context = await browser.newContext()
-    page = await context.newPage()
+    await expect(page).toHaveTitle(/Acme/)
+    await expect(
+      page.getByRole('heading', { level: 1, name: /foundation that already works/i }),
+    ).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Get started' }).first()).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Pricing' }).first()).toBeVisible()
   })
 
-  test('can go on homepage', async ({ page }) => {
-    await page.goto('http://localhost:3000')
+  test('pricing page switches billing period', async ({ page }) => {
+    await page.goto('/pricing')
 
-    await expect(page).toHaveTitle(/Payload Blank Template/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Pricing')
+    await expect(page.getByText('$29')).toBeVisible()
 
-    const heading = page.locator('h1').first()
-
-    await expect(heading).toHaveText('Welcome to your new project.')
+    await page.getByRole('switch', { name: 'Toggle annual billing' }).click()
+    await expect(page.getByText('$24')).toBeVisible()
   })
 })
