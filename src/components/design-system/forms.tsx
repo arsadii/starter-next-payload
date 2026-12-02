@@ -27,13 +27,14 @@ import {
   FieldTitle,
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'
 import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from '@/components/ui/input-otp'
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/ui/input-group'
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import {
   Select,
@@ -55,18 +56,12 @@ const teams = [
   { value: 'operations', label: 'Operations' },
 ] as const
 
-const frameworks = [
-  'Next.js',
-  'Payload',
-  'Clerk',
-  'Tailwind CSS',
-  'shadcn/ui',
-  'Base UI',
-] as const
+const frameworks = ['Next.js', 'Payload', 'Clerk', 'Tailwind CSS', 'shadcn/ui', 'Base UI'] as const
 
 export function Forms() {
   const [budget, setBudget] = React.useState<number[]>([64])
   const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 11, 2))
+  const [pickerOpen, setPickerOpen] = React.useState(false)
 
   return (
     <>
@@ -287,9 +282,7 @@ export function Forms() {
             </div>
             <Slider
               value={budget}
-              onValueChange={(value) =>
-                setBudget(typeof value === 'number' ? [value] : [...value])
-              }
+              onValueChange={(value) => setBudget(typeof value === 'number' ? [value] : [...value])}
               min={0}
               max={100}
               step={1}
@@ -328,10 +321,44 @@ export function Forms() {
       </ExampleGrid>
 
       <ComponentSection
-        title="Calendar"
-        description="A single-date picker with keyboard support, outside days, and a clear selected state."
+        title="Date picker"
+        description="A calendar in a popover for compact forms, plus the inline variant. Both keep keyboard support, outside days, and a clear selected state."
       >
-        <Example>
+        <Example
+          title="Popover trigger"
+          description="The common pattern: a button that opens the calendar."
+        >
+          <Popover open={pickerOpen} onOpenChange={setPickerOpen}>
+            <PopoverTrigger
+              render={<Button variant="outline" className="w-56 justify-start font-normal" />}
+            >
+              <CalendarIcon data-icon="inline-start" />
+              {date
+                ? date.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })
+                : 'Pick a date'}
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-auto p-0">
+              <Calendar
+                mode="single"
+                selected={date}
+                onSelect={(next) => {
+                  setDate(next)
+                  setPickerOpen(false)
+                }}
+                defaultMonth={new Date(2026, 11, 1)}
+              />
+            </PopoverContent>
+          </Popover>
+        </Example>
+
+        <Example
+          title="Inline calendar"
+          description="Use it when the date is the primary task on the screen."
+        >
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
             <Calendar
               mode="single"
