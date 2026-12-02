@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createElement, type ReactNode } from 'react'
 
 import { ItemsProvider } from '@/providers/items-provider'
@@ -15,19 +15,18 @@ vi.mock('next/navigation', () => ({
   useParams: () => ({ id: 'ITM-001' }),
 }))
 
+const clerkUser = {
+  id: 'user_test',
+  firstName: 'Maya',
+  lastName: 'Chen',
+  imageUrl: '',
+  primaryEmailAddress: { emailAddress: 'maya@example.com' },
+  update: vi.fn().mockResolvedValue(undefined),
+}
+
 vi.mock('@clerk/nextjs', () => ({
-  useUser: () => ({
-    isLoaded: true,
-    isSignedIn: true,
-    user: {
-      id: 'user_test',
-      firstName: 'Maya',
-      lastName: 'Chen',
-      imageUrl: '',
-      primaryEmailAddress: { emailAddress: 'maya@example.com' },
-      update: vi.fn().mockResolvedValue(undefined),
-    },
-  }),
+  // A stable identity keeps effects that depend on `user` from refiring every render.
+  useUser: () => ({ isLoaded: true, isSignedIn: true, user: clerkUser }),
 }))
 
 class ResizeObserverMock {
@@ -39,6 +38,11 @@ class ResizeObserverMock {
 function Wrapper({ children }: { children: ReactNode }) {
   return createElement(ItemsProvider, null, children)
 }
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 describe('dashboard smoke', () => {
   it('renders the overview', () => {
