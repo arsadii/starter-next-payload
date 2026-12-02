@@ -42,7 +42,14 @@ import {
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import { Input } from '@/components/ui/input'
 import {
   DropdownMenu,
@@ -176,7 +183,8 @@ type ItemsTableProps = {
 }
 
 function SortIcon({ direction }: { direction: false | 'asc' | 'desc' }) {
-  if (!direction) return <ArrowUpDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
+  if (!direction)
+    return <ArrowUpDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
   if (direction === 'asc') return <ArrowDownUp className="size-3.5" aria-hidden="true" />
   return <ArrowDownUp className="size-3.5 rotate-180" aria-hidden="true" />
 }
@@ -211,7 +219,6 @@ export function ItemsTable({ initialStatus, initialCategory }: ItemsTableProps) 
 
   React.useEffect(() => {
     if (searchParams.get('create') === '1') {
-      setFormOpen(true)
       router.replace('/dashboard/items')
     }
   }, [router, searchParams])
@@ -261,7 +268,10 @@ export function ItemsTable({ initialStatus, initialCategory }: ItemsTableProps) 
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <div className="relative min-w-0 flex-1 sm:max-w-xs">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <Search
+            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
           <Input
             aria-label="Search items"
             placeholder="Search items…"
@@ -270,7 +280,10 @@ export function ItemsTable({ initialStatus, initialCategory }: ItemsTableProps) 
             onChange={(event) => setSearch(event.target.value)}
           />
         </div>
-        <Select value={status} onValueChange={(value) => setStatus(value as ItemStatus | typeof ALL)}>
+        <Select
+          value={status}
+          onValueChange={(value) => setStatus(value as ItemStatus | typeof ALL)}
+        >
           <SelectTrigger className="w-full sm:w-40" aria-label="Filter by status">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
@@ -292,11 +305,13 @@ export function ItemsTable({ initialStatus, initialCategory }: ItemsTableProps) 
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL}>All categories</SelectItem>
-            {(['Engineering', 'Design', 'Marketing', 'Operations', 'Support'] as const).map((value) => (
-              <SelectItem key={value} value={value}>
-                {value}
-              </SelectItem>
-            ))}
+            {(['Engineering', 'Design', 'Marketing', 'Operations', 'Support'] as const).map(
+              (value) => (
+                <SelectItem key={value} value={value}>
+                  {value}
+                </SelectItem>
+              ),
+            )}
           </SelectContent>
         </Select>
         {hasFilters ? (

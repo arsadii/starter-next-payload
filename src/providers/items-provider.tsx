@@ -24,37 +24,38 @@ const ItemsContext = React.createContext<ItemsContextValue | null>(null)
 
 export function ItemsProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = React.useReducer(itemsReducer, initialItemsState)
-  const stateRef = React.useRef(state)
-  stateRef.current = state
 
   const getItem = React.useCallback(
     (id: string) => state.items.find((item) => item.id === id),
     [state.items],
   )
 
-  const createItem = React.useCallback((input: ItemInput) => {
-    const id = nextItemId(stateRef.current)
-    const timestamp = new Date().toISOString()
-    const item: Item = {
-      id,
-      ...input,
-      owner: {
-        ...input.owner,
-        initials:
-          input.owner.initials ??
-          input.owner.name
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((part) => part[0]?.toUpperCase() ?? '')
-            .join(''),
-      },
-      createdAt: timestamp,
-      updatedAt: timestamp,
-    }
-    dispatch({ type: 'create', item: input, id, timestamp })
-    return item
-  }, [])
+  const createItem = React.useCallback(
+    (input: ItemInput) => {
+      const id = nextItemId(state)
+      const timestamp = new Date().toISOString()
+      const item: Item = {
+        id,
+        ...input,
+        owner: {
+          ...input.owner,
+          initials:
+            input.owner.initials ??
+            input.owner.name
+              .split(/\s+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((part) => part[0]?.toUpperCase() ?? '')
+              .join(''),
+        },
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      }
+      dispatch({ type: 'create', item: input, id, timestamp })
+      return item
+    },
+    [state],
+  )
 
   const updateItem = React.useCallback((id: string, input: Partial<ItemInput>) => {
     dispatch({ type: 'update', id, item: input, timestamp: new Date().toISOString() })
