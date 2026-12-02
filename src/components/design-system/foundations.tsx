@@ -14,7 +14,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { cn } from 'cn'
+import { cn } from '@/lib/utils'
 
 import { ComponentSection, DemoRow, Example, ExampleGrid } from './section'
 
@@ -92,6 +92,18 @@ const elevation = [
   { label: 'sm', className: 'shadow-sm' },
   { label: 'md', className: 'shadow-md' },
   { label: 'lg', className: 'shadow-lg' },
+] as const
+
+const spacing = [
+  { label: '0.5', className: 'w-0.5' },
+  { label: '1', className: 'w-1' },
+  { label: '2', className: 'w-2' },
+  { label: '3', className: 'w-3' },
+  { label: '4', className: 'w-4' },
+  { label: '6', className: 'w-6' },
+  { label: '8', className: 'w-8' },
+  { label: '12', className: 'w-12' },
+  { label: '16', className: 'w-16' },
 ] as const
 
 const icons = [
@@ -172,12 +184,7 @@ export function Foundations() {
           <div className="flex flex-wrap gap-3">
             {radius.map((item) => (
               <div key={item.label} className="flex flex-col items-center gap-1.5">
-                <div
-                  className={cn(
-                    'size-14 border bg-muted/60',
-                    item.className,
-                  )}
-                />
+                <div className={cn('size-14 border bg-muted/60', item.className)} />
                 <span className="font-mono text-[11px] text-muted-foreground">{item.label}</span>
               </div>
             ))}
@@ -197,12 +204,40 @@ export function Foundations() {
                   item.className,
                 )}
               >
-                <span className="font-mono text-[11px] text-muted-foreground">shadow-{item.label}</span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  shadow-{item.label}
+                </span>
               </div>
             ))}
           </div>
         </ComponentSection>
       </ExampleGrid>
+
+      <ComponentSection
+        title="Spacing"
+        description="One 4px-based scale drives padding, gaps, and layout. Values map to Tailwind's spacing utilities, so rhythm stays consistent across every surface."
+      >
+        <div className="overflow-hidden rounded-xl border bg-card">
+          {spacing.map((step) => (
+            <div
+              key={step.label}
+              className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-4 border-b px-4 py-2.5 last:border-b-0"
+            >
+              <span className="font-mono text-[11px] text-muted-foreground">gap-{step.label}</span>
+              <div className="flex items-center gap-3">
+                <span className={cn('h-4 rounded-sm bg-primary', step.className)} />
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {Number(step.label) * 4}px
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Use the smallest step that keeps targets comfortable: 2 for tight control groups, 3–4
+          within cards, and 6–8 between page sections.
+        </p>
+      </ComponentSection>
 
       <ComponentSection
         title="Iconography"
