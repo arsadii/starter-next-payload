@@ -1,12 +1,12 @@
 'use client'
 
-import * as React from 'react'
 import { useTheme } from 'next-themes'
 import { Monitor, Moon, Sun } from 'lucide-react'
 
+import { useMounted } from '@/hooks/use-mounted'
+import { cn } from '@/lib/utils'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { cn } from 'cn'
 
 const options = [
   { value: 'light', label: 'Light', description: 'Bright surfaces and dark text.', icon: Sun },
@@ -21,11 +21,7 @@ const options = [
 
 export function AppearanceSettings() {
   const { theme, setTheme, resolvedTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMounted()
 
   return (
     <Card>
@@ -69,7 +65,8 @@ export function AppearanceSettings() {
         </RadioGroup>
         {mounted ? (
           <p className="mt-4 text-xs text-muted-foreground">
-            Currently using the <span className="font-medium text-foreground">{resolvedTheme}</span> theme.
+            Currently using the <span className="font-medium text-foreground">{resolvedTheme}</span>{' '}
+            theme.
           </p>
         ) : null}
       </CardContent>

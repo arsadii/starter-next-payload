@@ -2,8 +2,8 @@
 
 import { Check, Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import * as React from 'react'
 
+import { useMounted } from '@/hooks/use-mounted'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -20,19 +20,9 @@ const options = [
 
 export function ThemeSwitcher() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
+  const mounted = useMounted()
 
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const ActiveIcon = !mounted
-    ? Sun
-    : theme === 'dark'
-      ? Moon
-      : theme === 'light'
-        ? Sun
-        : Monitor
+  const ActiveIcon = !mounted ? Sun : theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor
 
   return (
     <DropdownMenu>
