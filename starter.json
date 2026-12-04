@@ -9,8 +9,13 @@
   },
   "rewrite": [
     "docker-compose.yml",
-    ".env.example"
+    ".env.example",
+    "AGENTS.md",
+    "CLAUDE.md"
   ],
+  "replace": {
+    "`arsadii/starter-next-payload`": "this repository"
+  },
   "env": [
     {
       "key": "POSTGRES_PORT",
