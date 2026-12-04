@@ -13,14 +13,6 @@ export function SiteFooter() {
           <Link className="transition-colors hover:text-foreground" href="/design-system">
             Design system
           </Link>
-          <a
-            className="transition-colors hover:text-foreground"
-            href={siteConfig.links.github}
-            rel="noreferrer"
-            target="_blank"
-          >
-            GitHub
-          </a>
         </div>
       </div>
     </footer>
