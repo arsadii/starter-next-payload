@@ -8,6 +8,7 @@ import * as React from 'react'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { isClerkConfigured } from '@/lib/clerk'
 import { siteConfig } from '@/lib/site'
 
 import '../globals.css'
@@ -22,6 +23,13 @@ export const metadata: Metadata = {
 }
 
 export default function FrontendLayout({ children }: { children: React.ReactNode }) {
+  const content = (
+    <ThemeProvider>
+      <TooltipProvider>{children}</TooltipProvider>
+      <Toaster />
+    </ThemeProvider>
+  )
+
   return (
     <html
       lang="en"
@@ -29,12 +37,11 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-background text-foreground antialiased">
-        <ClerkProvider appearance={{ theme: shadcn }}>
-          <ThemeProvider>
-            <TooltipProvider>{children}</TooltipProvider>
-            <Toaster />
-          </ThemeProvider>
-        </ClerkProvider>
+        {isClerkConfigured ? (
+          <ClerkProvider appearance={{ theme: shadcn }}>{content}</ClerkProvider>
+        ) : (
+          content
+        )}
       </body>
     </html>
   )

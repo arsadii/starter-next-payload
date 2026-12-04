@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import { isClerkConfigured } from '@/lib/clerk'
 
 const features = [
   {
@@ -56,7 +57,7 @@ const features = [
 ]
 
 export default async function HomePage() {
-  const { userId } = await auth()
+  const { userId } = isClerkConfigured ? await auth() : { userId: null as string | null }
   const primaryHref = userId ? '/dashboard' : '/sign-up'
   const primaryLabel = userId ? 'Open dashboard' : 'Get started'
 

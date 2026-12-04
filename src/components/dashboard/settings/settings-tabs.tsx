@@ -9,7 +9,7 @@ import { ProfileForm } from '@/components/dashboard/settings/profile-form'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
-export function SettingsTabs() {
+export function SettingsTabs({ clerkEnabled = true }: { clerkEnabled?: boolean }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -38,7 +38,7 @@ export function SettingsTabs() {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="profile">
-          <ProfileForm />
+          <ProfileForm clerkEnabled={clerkEnabled} />
         </TabsContent>
         <TabsContent value="notifications">
           <NotificationsForm />

@@ -22,7 +22,28 @@ const profileSchema = z.object({
 
 type ProfileValues = z.infer<typeof profileSchema>
 
-function ProfileForm() {
+export function ProfileForm({ clerkEnabled = true }: { clerkEnabled?: boolean }) {
+  if (!clerkEnabled) return <ProfileNotConfigured />
+
+  return <ClerkProfileForm />
+}
+
+function ProfileNotConfigured() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Profile</CardTitle>
+        <CardDescription>Clerk is not configured in this environment.</CardDescription>
+      </CardHeader>
+      <CardContent className="text-sm text-muted-foreground">
+        Set NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY to load your profile, then
+        restart the dev server.
+      </CardContent>
+    </Card>
+  )
+}
+
+function ClerkProfileForm() {
   const { isLoaded, isSignedIn, user } = useUser()
   const [isSaving, setIsSaving] = React.useState(false)
   const form = useForm<ProfileValues>({
@@ -135,4 +156,3 @@ function ProfileForm() {
   )
 }
 
-export { ProfileForm }

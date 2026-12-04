@@ -36,6 +36,7 @@ Open <http://localhost:3000>.
 
 | Variable | Purpose |
 | --- | --- |
+| `POSTGRES_PORT` | Host port for the Docker PostgreSQL service (default `5432`) |
 | `DATABASE_URL` | PostgreSQL connection string used by Payload |
 | `PAYLOAD_SECRET` | Payload signing secret (`openssl rand -hex 32`) |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key |
@@ -45,9 +46,13 @@ Open <http://localhost:3000>.
 
 The Clerk sign-in and sign-up fallback redirects are optional; set them to `/dashboard` if you want users to land in the app after authentication.
 
-### Clerk
+### Clerk (optional)
 
-This starter expects an existing Clerk application:
+Clerk is optional so the starter boots without credentials. With no keys the app runs in demo
+mode: the dashboard is public and Clerk-only controls are replaced by static placeholders.
+`/sign-in` and `/sign-up` explain what to add.
+
+To enable real authentication, use an existing Clerk application:
 
 1. Create or open an application in the [Clerk dashboard](https://dashboard.clerk.com).
 2. Copy the publishable and secret keys into `.env`.

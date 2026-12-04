@@ -6,6 +6,7 @@ import { ThemeSwitcher } from '@/components/theme-switcher'
 import { DashboardBreadcrumbs } from '@/components/dashboard/dashboard-breadcrumbs'
 import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
+import { isClerkConfigured } from '@/lib/clerk'
 
 export function DashboardHeader() {
   return (
@@ -15,7 +16,7 @@ export function DashboardHeader() {
       <DashboardBreadcrumbs />
       <div className="ml-auto flex items-center gap-1.5">
         <ThemeSwitcher />
-        <UserButton />
+        {isClerkConfigured ? <UserButton /> : null}
       </div>
     </header>
   )

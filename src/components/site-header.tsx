@@ -10,6 +10,7 @@ import { Logo } from '@/components/logo'
 import { ThemeSwitcher } from '@/components/theme-switcher'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { isClerkConfigured } from '@/lib/clerk'
 import { cn } from 'cn'
 
 const navigation = [
@@ -20,7 +21,6 @@ const navigation = [
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const { isLoaded, isSignedIn } = useAuth()
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
@@ -49,26 +49,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeSwitcher />
-          <div className="hidden items-center gap-2 sm:flex">
-            {isLoaded && !isSignedIn ? (
-              <>
-                <SignInButton mode="modal">
-                  <Button variant="ghost">Sign in</Button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <Button>Get started</Button>
-                </SignUpButton>
-              </>
-            ) : null}
-            {isLoaded && isSignedIn ? (
-              <>
-                <Button variant="ghost" render={<Link href="/dashboard" />}>
-                  Dashboard
-                </Button>
-                <UserButton />
-              </>
-            ) : null}
-          </div>
+          {isClerkConfigured ? <ClerkDesktopActions /> : null}
 
           <Sheet>
             <SheetTrigger
@@ -93,34 +74,74 @@ export function SiteHeader() {
                     </Link>
                   ))}
                 </nav>
-                <div className="flex flex-col gap-2">
-                  {isLoaded && !isSignedIn ? (
-                    <>
-                      <SignInButton mode="modal">
-                        <Button variant="outline">Sign in</Button>
-                      </SignInButton>
-                      <SignUpButton mode="modal">
-                        <Button>Get started</Button>
-                      </SignUpButton>
-                    </>
-                  ) : null}
-                  {isLoaded && isSignedIn ? (
-                    <>
-                      <Button variant="outline" render={<Link href="/dashboard" />}>
-                        Dashboard
-                      </Button>
-                      <div className="flex items-center justify-between rounded-lg border p-3">
-                        <span className="text-sm text-muted-foreground">Account</span>
-                        <UserButton />
-                      </div>
-                    </>
-                  ) : null}
-                </div>
+                {isClerkConfigured ? <ClerkMobileActions /> : null}
               </div>
             </SheetContent>
           </Sheet>
         </div>
       </div>
     </header>
+  )
+}
+
+// The two components below only mount when Clerk is configured, so their hooks
+// never run without a ClerkProvider above them.
+
+function ClerkDesktopActions() {
+  const { isLoaded, isSignedIn } = useAuth()
+
+  if (!isLoaded) return null
+
+  if (!isSignedIn) {
+    return (
+      <div className="hidden items-center gap-2 sm:flex">
+        <SignInButton mode="modal">
+          <Button variant="ghost">Sign in</Button>
+        </SignInButton>
+        <SignUpButton mode="modal">
+          <Button>Get started</Button>
+        </SignUpButton>
+      </div>
+    )
+  }
+
+  return (
+    <div className="hidden items-center gap-2 sm:flex">
+      <Button variant="ghost" render={<Link href="/dashboard" />}>
+        Dashboard
+      </Button>
+      <UserButton />
+    </div>
+  )
+}
+
+function ClerkMobileActions() {
+  const { isLoaded, isSignedIn } = useAuth()
+
+  if (!isLoaded) return null
+
+  if (!isSignedIn) {
+    return (
+      <div className="flex flex-col gap-2">
+        <SignInButton mode="modal">
+          <Button variant="outline">Sign in</Button>
+        </SignInButton>
+        <SignUpButton mode="modal">
+          <Button>Get started</Button>
+        </SignUpButton>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <Button variant="outline" render={<Link href="/dashboard" />}>
+        Dashboard
+      </Button>
+      <div className="flex items-center justify-between rounded-lg border p-3">
+        <span className="text-sm text-muted-foreground">Account</span>
+        <UserButton />
+      </div>
+    </div>
   )
 }
