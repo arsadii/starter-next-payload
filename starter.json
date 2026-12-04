@@ -11,11 +11,6 @@
     "docker-compose.yml",
     ".env.example"
   ],
-  "exclude": [
-    "AGENTS.md",
-    "CLAUDE.md",
-    "docs/agents"
-  ],
   "env": [
     {
       "key": "POSTGRES_PORT",
